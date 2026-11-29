@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blessing Mubvafhi | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<canvas id="space"></canvas>
+<div class="nebula"></div>
+<div class="milkyway"></div>
+<header class="nav">
+  <a href="#home" class="logo">BM MUBVAFHI</a>
+  <nav>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="hello">Welcome to My Universe</p>
+        <h1 aria-label="Hi, I’m Blessing Mubvafhi"><span id="name"></span><i class="caret"></i></h1>
+    <p class="intro">
+      A Computer Science and Applied Mathematics student at the
+      University of the Witwatersrand (Wits), passionate about technology, mathematics, and problem-solving.
+    </p>
+    <div class="cta">
+      <a class="btn" href="#projects">See my work</a>
+      <a class="btn ghost" href="#contact">Say hello</a>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="me">
+      <div class="ring r1"><span class="badge"><i class="devicon-python-plain colored"></i></span></div>
+      <div class="ring r2"><span class="badge"><i class="devicon-cplusplus-plain colored"></i></span></div>
+      <div class="photo"><span>BM</span><img src="../static/img/photo.jpg" alt="Blessing Mubvafhi" onerror="this.remove()"></div>
+    </div>
+    <p class="explore">Exploring AI, Data Science & Cybersecurity</p>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2>About Me</h2>
+  <div class="about">
+    <p>I am a Computer Science and Applied Mathematics student at the University of the Witwatersrand (Wits), with a strong interest in technology, mathematics, and problem-solving.</p>
+    <p>My interest in mathematics started in high school, where I developed an appreciation for its ability to explain the world around us and solve complex problems. This eventually influenced my decision to pursue Computer Science and Applied Mathematics, allowing me to combine mathematical thinking with technology to develop practical solutions.</p>
+    <p>I am particularly interested in software engineering, data science, and the broader possibilities of technology. I enjoy understanding how things work, breaking down complex problems, and exploring ways to solve them efficiently.</p>
+    <p>Currently, I am developing my programming skills, particularly in C++ and Python, while strengthening my understanding of data structures, algorithms, and software development.</p>
+    <p>I believe technology is most valuable when it solves real-world problems and makes a meaningful difference in people's lives. My goal is to continuously learn, build useful solutions, and grow into a professional who uses mathematics and technology to create meaningful impact.</p>
+  </div>
+
+  <h3>Skills</h3>
+  <div class="skills">
+    <div class="skill"><i class="devicon-python-plain colored"></i><b>Python</b></div>
+    <div class="skill"><i class="devicon-cplusplus-plain colored"></i><b>C++</b></div>
+    <div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.2v3.6M10.3 13.3L6.5 17.3M13.7 13.3l3.8 4"/></svg><b>Data Structures &amp; Algorithms</b></div>
+    <div class="skill"><i class="devicon-git-plain colored"></i><b>Git</b></div>
+    <div class="skill"><i class="devicon-html5-plain colored"></i><b>HTML</b></div>
+    <div class="skill"><i class="devicon-css3-plain colored"></i><b>CSS</b></div>
+  </div>
+
+  <div class="links">
+    <a class="btn" href="../static/cv.pdf" download="Blessing_Mubvafhi_CV.pdf">Download CV</a>
+    <a class="btn ghost" href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener"><i class="devicon-github-original"></i> GitHub</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener"><i class="devicon-linkedin-plain"></i> LinkedIn</a>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2>Projects</h2>
+  <div class="empty">
+    <div class="planet"></div>
+    <p>No projects launched yet. My first missions are being planned, so check back soon.</p>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2>Contact</h2>
+  <form id="form" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>&copy; 2026 Blessing Mubvafhi</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

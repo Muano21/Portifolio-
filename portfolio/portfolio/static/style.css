@@ -1,0 +1,115 @@
+:root{--void:#04050d;--deep:#0c0f2b;--star:#f4f6ff;--dim:#a9b0d6;--violet:#7c5cff;--cyan:#5ee7ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--void);color:var(--star);font:300 1.05rem/1.7 'Outfit',sans-serif;overflow-x:hidden}
+#space{position:fixed;inset:0;z-index:-2}
+.nebula{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(124,92,255,.22),transparent),
+ radial-gradient(ellipse 50% 40% at 85% 70%,rgba(94,231,255,.10),transparent),
+ radial-gradient(ellipse 70% 50% at 50% 110%,rgba(12,15,43,.9),transparent)}
+
+/* ===== Milky Way ===== */
+.milkyway{position:absolute;top:0;left:0;right:0;height:110vh;z-index:-1;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.milkyway::before,.milkyway::after{content:"";position:absolute;left:-40%;top:28%;width:180%;height:42%;transform:rotate(-24deg)}
+.milkyway::before{
+ background:
+  radial-gradient(ellipse 70% 7% at 50% 52%,rgba(4,5,13,.55),transparent),
+  radial-gradient(ellipse 22% 38% at 52% 50%,rgba(255,220,180,.38),transparent),
+  radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,255,255,.26),rgba(185,168,255,.18) 40%,rgba(94,231,255,.07) 60%,transparent 75%);
+ filter:blur(26px)}
+.milkyway::after{
+ background-image:
+  radial-gradient(1px 1px at 12px 20px,#fff,transparent),
+  radial-gradient(1px 1px at 55px 70px,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 90px 35px,#dfe6ff,transparent),
+  radial-gradient(1px 1px at 30px 95px,#fff,transparent),
+  radial-gradient(1px 1px at 120px 80px,#ffe9d0,transparent),
+  radial-gradient(1.4px 1.4px at 70px 10px,#fff,transparent);
+ background-size:90px 100px,70px 80px,130px 110px,100px 120px,150px 90px,110px 70px;
+ opacity:.85;
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 15%,transparent 70%);
+ mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 15%,transparent 70%)}
+
+/* ===== Navigation ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.8rem 5vw;background:rgba(4,5,13,.55);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font:700 1.1rem 'Unbounded';color:var(--star);text-decoration:none}
+nav a{color:var(--dim);text-decoration:none;margin-left:1.8rem;transition:color .2s}
+nav a:hover,nav a.active{color:var(--star)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;text-align:left;max-width:1100px;margin:0 auto;padding:6rem 5vw 3rem}
+.hello{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-weight:500;font-size:1rem}
+h1{font:700 clamp(1.6rem,3.6vw,2.6rem)/1.25 'Unbounded';margin:.6rem 0 1.2rem;min-height:2.5em;background:linear-gradient(120deg,#fff 30%,#b9a8ff 70%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 #name{white-space:pre-line}
+.caret{display:inline-block;width:3px;height:.9em;background:var(--cyan);margin-left:4px;vertical-align:middle;animation:blink 1s step-end infinite}
+.caret.done{display:none}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:50ch;color:var(--dim);margin-bottom:1.8rem}
+.intro strong{color:var(--star);font-weight:700}
+.cta,.links{display:flex;gap:1rem;flex-wrap:wrap}
+
+.hero-photo{display:flex;flex-direction:column;align-items:center;gap:4.5rem}
+.me{position:relative;width:min(260px,55vw);aspect-ratio:1}
+.photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--violet),var(--deep));display:grid;place-items:center;box-shadow:0 0 60px rgba(124,92,255,.6)}
+.photo span{font:700 2.4rem 'Unbounded'}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Two separate orbit lines, one icon on each */
+.ring{position:absolute;border-radius:50%;border:1px dashed rgba(255,255,255,.3)}
+.r1{inset:-30px;animation:spin 14s linear infinite}
+.r2{inset:-62px;animation:spin 22s linear infinite reverse}
+.badge{position:absolute;top:0;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:rgba(12,15,43,.92);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 20px rgba(124,92,255,.6)}
+.badge i{font-size:1.8rem}
+.r1 .badge{animation:spin 14s linear infinite reverse}
+.r2 .badge{animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.explore{white-space:nowrap;color:navy;font-size:1.15rem}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;gap:.5rem;align-items:center;padding:.8rem 1.8rem;border-radius:99px;border:1px solid transparent;background:linear-gradient(120deg,var(--violet),#4f8bff);color:#fff;font:500 1rem 'Outfit';text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,92,255,.55)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25)}
+
+/* ===== Sections ===== */
+.wrap{max-width:900px;margin:0 auto;padding:6rem 5vw}
+h2{font:700 clamp(1.8rem,4vw,2.6rem) 'Unbounded';margin-bottom:2rem}
+h3{font:500 1.3rem 'Outfit';margin:2.5rem 0 1rem}
+.about p{max-width:68ch;color:var(--dim);margin-bottom:1.1rem}
+.links{margin-top:2.5rem}
+
+/* ===== Skills ===== */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.skill{padding:1.4rem 1rem;text-align:center;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.skill:hover{border-color:var(--violet);box-shadow:0 0 30px rgba(124,92,255,.35)}
+.skill i,.skill svg{display:block;margin:0 auto .6rem;font-size:2.6rem;width:2.6rem;height:2.6rem;color:var(--cyan)}
+.skill b{font-weight:400}
+
+/* ===== Projects ===== */
+.empty{text-align:center;padding:3rem 1rem;border:1px dashed rgba(255,255,255,.2);border-radius:24px;color:var(--dim)}
+.planet{width:70px;height:70px;margin:0 auto 1.2rem;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b9a8ff,var(--violet) 50%,#1a1250);box-shadow:0 0 40px rgba(124,92,255,.5);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* ===== Contact ===== */
+form{display:grid;gap:1.2rem;max-width:600px}
+label{display:grid;gap:.4rem;color:var(--dim)}
+input,textarea{padding:.9rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--star);font:inherit}
+input:focus,textarea:focus{border-color:var(--cyan);background:rgba(94,231,255,.06)}
+input.bad,textarea.bad{border-color:#ff6b8b}
+form .btn{justify-self:start}
+#status{min-height:1.5rem}
+#status.err{color:#ff8fa8}
+#status.ok{color:var(--cyan)}
+footer{text-align:center;padding:2rem;color:var(--dim);font-size:.9rem}
+
+/* ===== Mobile ===== */
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .hero-photo{order:-1;margin-top:1rem}
+  .intro{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
+  .explore{font-size:1rem}
+  nav a{margin-left:1rem;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
